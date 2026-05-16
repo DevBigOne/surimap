@@ -9,11 +9,12 @@ public record PathQueryRow(
     UUID id,
     UUID incidentId,
     UUID opId,
+    UUID dutyShiftId,
     UUID policePhoneId,
     SearchPathStatus status,
     long version,
     @JsonSerialize(converter = LineStringGeometryJsonConverter.class)
     @JsonDeserialize(using = LineStringCoordinatesDeserializer.class)
     List<List<Double>> geometry,
-    List<SearchPathSegment> segments,
+    List<PathQuerySegmentRow> segments,
     List<PathExcludedPoint> excludedPoints) {}
